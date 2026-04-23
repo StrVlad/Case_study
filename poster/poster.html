@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Chatbot Response Ranking using Embeddings</title>
+  <style>
+    :root {
+      --bg: #5f98a0;
+      --panel: #29485a;
+      --paper: #f6f5f2;
+      --ink: #17242f;
+      --teal: #87d6d1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+    }
+    .poster {
+      width: 1400px;
+      margin: 0 auto;
+      padding: 26px;
+    }
+    .hero {
+      background: #1f3547;
+      color: white;
+      border-radius: 10px;
+      padding: 28px 34px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr 5fr 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+    .hero-badge {
+      width: 120px;
+      height: 120px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #31d07d, #7cf23c);
+      color: #18322b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      font-weight: 800;
+    }
+    .hero h1 {
+      margin: 0 0 10px 0;
+      text-align: center;
+      font-size: 52px;
+      line-height: 1.08;
+    }
+    .hero p {
+      margin: 0;
+      text-align: center;
+      color: var(--teal);
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .hero .meta {
+      text-align: center;
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      border: 3px solid rgba(255,255,255,0.7);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .panel {
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .panel h2 {
+      margin: 0;
+      padding: 14px 18px;
+      color: white;
+      text-align: center;
+      font-size: 28px;
+    }
+    .paper {
+      background: var(--paper);
+      margin: 0 18px 18px 18px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 2px solid rgba(23, 36, 47, 0.18);
+    }
+    .paper p, .paper li {
+      font-size: 18px;
+      line-height: 1.36;
+      margin-top: 0;
+    }
+    .paper ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+    }
+    th, td {
+      border-bottom: 1px solid #d0d5d8;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    th {
+      background: #e6ecef;
+    }
+    .metric-strong {
+      color: #177245;
+      font-weight: 700;
+    }
+    .figure {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #ccd4da;
+      margin-top: 10px;
+    }
+    .tiny {
+      font-size: 15px;
+      color: #41505c;
+    }
+    .error-card {
+      background: #fff;
+      border: 1px solid #d6dbe0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .error-card h4 {
+      margin: 0 0 8px 0;
+      color: #8b4a00;
+      font-size: 18px;
+    }
+    .compact p, .compact li {
+      font-size: 16px;
+      line-height: 1.28;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <section class="hero">
+      <div class="hero-badge">3.9</div>
+      <div>
+        <h1>Chatbot Response Ranking using Embeddings</h1>
+        <p>Semantic retrieval of the next dialogue response with hard negatives, multi-turn context, and ranking metrics</p>
+      </div>
+      <div class="meta">NLP 2026<br/>Case Study</div>
+    </section>
+
+    <section class="grid">
+      <div>
+        <div class="panel">
+          <h2>Motivation</h2>
+          <div class="paper">
+            <p>Open-domain chatbots often generate fluent but contextually weak replies. This project studies whether sentence embeddings can rank the correct next response above distractors by comparing semantic similarity between the conversation history and candidate replies.</p>
+            <p>The goal is to test whether a lightweight retrieval-style module can improve coherence before more expensive generation or reranking stages are applied.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Methodology</h2>
+          <div class="paper">
+            <ul>
+              <li>Dataset: <strong>OpenRL/daily_dialog</strong> as a reproducible open-domain multi-turn dialogue benchmark.</li>
+              <li>Each test item contains one gold response and nine distractors.</li>
+              <li>Distractors are built in two modes: <strong>random-only</strong> and <strong>mixed</strong> with TF-IDF hard negatives.</li>
+              <li>Main ranker: <strong>sentence-transformers/all-mpnet-base-v2</strong>.</li>
+              <li>Baseline: <strong>TF-IDF + cosine similarity</strong>.</li>
+              <li>Metrics: <strong>MRR</strong>, <strong>Recall@1</strong>, <strong>Recall@3</strong>, and <strong>Recall@5</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Experimental Setup</h2>
+          <div class="paper">
+            <div class="subgrid">
+              <div>
+                <p><strong>Data splits</strong></p>
+                <ul>
+                  <li>Train dialogues: 2500</li>
+                  <li>Validation dialogues: 400</li>
+                  <li>Test dialogues: 500</li>
+                </ul>
+              </div>
+              <div>
+                <p><strong>Context variants</strong></p>
+                <ul>
+                  <li><code>last_1</code>: previous utterance only</li>
+                  <li><code>last_3</code>: previous three turns</li>
+                </ul>
+              </div>
+            </div>
+            <p class="tiny">Candidate-set integrity checks passed, and toy metric validation reproduced hand-computed expected values.</p>
+            <img class="figure" src="../figures/context_effect.png" alt="Context effect plot" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Error Analysis</h2>
+          <div class="paper compact">
+            <p>The strongest remaining errors match three patterns required by the case study: generic safe replies, semantically related but contextually wrong replies, and long-context failures.</p>
+            
+        <div class="error-card">
+          <h4>Semantically related but contextually wrong</h4>
+          <p><strong>Context:</strong> User: Why don't you sit down and relax , darling ? 
+Bot:  I don't want to . ...</p>
+          <p><strong>Gold:</strong> Well , come over and talk to me then .</p>
+          <p><strong>Wrong top-1:</strong> As long as we ’ re going , you can decide where to go . I trust your judgments . I know you miss Chinese food , so we can eat at a Chinese restaurant this time .</p>
+        </div>
+        
+        <div class="error-card">
+          <h4>Long-context or speaker confusion</h4>
+          <p><strong>Context:</strong> User: Why don't you sit down and relax , darling ? 
+Bot:  I don't want to . 
+User:  Well , come over and talk to me then . ...</p>
+          <p><strong>Gold:</strong> Certainly not .</p>
+          <p><strong>Wrong top-1:</strong> Well , it still hasn ’ t gotten here , and my boss is pretty angry about it .</p>
+        </div>
+        
+        <div class="error-card">
+          <h4>Long-context or speaker confusion</h4>
+          <p><strong>Context:</strong> Bot:  I don't want to . 
+User:  Well , come over and talk to me then . 
+Bot:  Certainly not . ...</p>
+          <p><strong>Gold:</strong> May I turn on the TV then ?</p>
+          <p><strong>Wrong top-1:</strong> Motivate Tony to cooperate by rewarding his good behavior . Do not emphasize punishment for bad moods , etc . Do not threaten him with punishment if he resists the actions you desire .</p>
+        </div>
+        
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Results</h2>
+          <div class="paper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Context</th>
+                  <th>Negatives</th>
+                  <th>MRR</th>
+                  <th>R@1</th>
+                  <th>R@3</th>
+                  <th>R@5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Embeddings</td>
+                  <td>last_3</td>
+                  <td>mixed</td>
+                  <td class="metric-strong">0.661</td>
+                  <td class="metric-strong">0.477</td>
+                  <td>0.806</td>
+                  <td>0.924</td>
+                </tr>
+                <tr>
+                  <td>Embeddings</td>
+                  <td>last_1</td>
+                  <td>mixed</td>
+                  <td>0.644</td>
+                  <td>0.457</td>
+                  <td>0.789</td>
+                  <td>0.898</td>
+                </tr>
+                <tr>
+                  <td>Embeddings</td>
+                  <td>last_3</td>
+                  <td>random</td>
+                  <td>0.766</td>
+                  <td>0.648</td>
+                  <td>0.855</td>
+                  <td>0.932</td>
+                </tr>
+                <tr>
+                  <td>TF-IDF</td>
+                  <td>last_3</td>
+                  <td>mixed</td>
+                  <td>0.391</td>
+                  <td>0.166</td>
+                  <td>0.497</td>
+                  <td>0.681</td>
+                </tr>
+              </tbody>
+            </table>
+            <img class="figure" src="../figures/metric_comparison.png" alt="Metric comparison plot" />
+            <img class="figure" src="../figures/negative_effect.png" alt="Negative effect plot" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Conclusions</h2>
+          <div class="paper">
+            <ul>
+              <li>Embedding-based ranking is <strong>feasible</strong> for response selection and clearly outperforms the lexical TF-IDF baseline on the same candidate sets.</li>
+              <li>Using <strong>multi-turn context</strong> is more effective than ranking from only the previous utterance.</li>
+              <li><strong>Hard negatives</strong> reduce scores compared with random distractors, showing that simple random evaluation overestimates chatbot ranking quality.</li>
+              <li>The model still fails on generic, semantically plausible replies and on longer contexts with speaker-role ambiguity.</li>
+              <li>A practical next step would be a cross-encoder reranker or a generator-reranker hybrid.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Limitations and Next Steps</h2>
+          <div class="paper compact">
+            <ul>
+              <li>The study evaluates one strong embedding model and one lexical baseline, so it is a focused benchmark rather than a broad model sweep.</li>
+              <li>The dataset is open-domain DailyDialog, which is clean and reproducible but simpler than noisier Reddit or customer-support conversations.</li>
+              <li>The current ranker encodes context and response independently, so it may miss fine-grained interaction details that a cross-encoder could capture.</li>
+              <li>Hard negatives are built with TF-IDF similarity; stronger mining strategies could make the benchmark even more challenging.</li>
+              <li>Future improvements: cross-encoder reranking, dialogue-specific fine-tuning, stronger hard negative mining, and testing on additional dialogue domains.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

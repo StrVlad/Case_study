@@ -1,0 +1,23 @@
+{
+  "train": {
+    "exactly_ten_candidates": true,
+    "exactly_one_gold": true,
+    "no_duplicates": true
+  },
+  "validation": {
+    "exactly_ten_candidates": true,
+    "exactly_one_gold": true,
+    "no_duplicates": true
+  },
+  "test_mixed": {
+    "exactly_ten_candidates": true,
+    "exactly_one_gold": true,
+    "no_duplicates": true
+  },
+  "test_random_only": {
+    "exactly_ten_candidates": true,
+    "exactly_one_gold": true,
+    "no_duplicates": true
+  },
+  "dialogue_level_split_integrity": true
+}

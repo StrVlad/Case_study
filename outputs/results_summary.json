@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "dataset": "OpenRL/daily_dialog",
+  "model_name": "sentence-transformers/all-mpnet-base-v2",
+  "train_limit": 2500,
+  "validation_limit": 400,
+  "test_limit": 500,
+  "main_result": {
+    "model": "sentence-transformers/all-mpnet-base-v2",
+    "context_variant": "last_3",
+    "candidate_mode": "mixed",
+    "MRR": 0.6609164687252572,
+    "Recall@1": 0.47684085510688834,
+    "Recall@3": 0.8058194774346793,
+    "Recall@5": 0.9239904988123515
+  },
+  "baseline_result": {
+    "model": "TF-IDF",
+    "context_variant": "last_3",
+    "candidate_mode": "mixed",
+    "MRR": 0.3913552624137541,
+    "Recall@1": 0.16597387173396674,
+    "Recall@3": 0.49732779097387175,
+    "Recall@5": 0.6811163895486936
+  },
+  "toy_metric_check_passed": true
+}

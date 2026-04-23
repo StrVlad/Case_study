@@ -1,0 +1,49 @@
+sample_id,error_type,context_last_3,gold_response,top1_response,gold_rank,gold_score,top1_score
+test_0_2,Semantically related but contextually wrong,"User: Why don't you sit down and relax , darling ? 
+Bot:  I don't want to . ","Well , come over and talk to me then .","As long as we ’ re going , you can decide where to go . I trust your judgments . I know you miss Chinese food , so we can eat at a Chinese restaurant this time .",6,0.11333687603473663,0.24388250708580017
+test_0_3,Long-context or speaker confusion,"User: Why don't you sit down and relax , darling ? 
+Bot:  I don't want to . 
+User:  Well , come over and talk to me then . ",Certainly not .,"Well , it still hasn ’ t gotten here , and my boss is pretty angry about it .",3,0.09694627672433853,0.11938638240098953
+test_0_4,Long-context or speaker confusion,"Bot:  I don't want to . 
+User:  Well , come over and talk to me then . 
+Bot:  Certainly not . ",May I turn on the TV then ?,"Motivate Tony to cooperate by rewarding his good behavior . Do not emphasize punishment for bad moods , etc . Do not threaten him with punishment if he resists the actions you desire .",5,0.14306890964508057,0.18215788900852203
+test_0_5,Long-context or speaker confusion,"User:  Well , come over and talk to me then . 
+Bot:  Certainly not . 
+User:  May I turn on the TV then ? ",Turn on the TV for what ?,May I turn on the TV then ?,3,0.3894693851470947,0.43737030029296875
+test_0_6,Long-context or speaker confusion,"Bot:  Certainly not . 
+User:  May I turn on the TV then ? 
+Bot:  Turn on the TV for what ? ",So that we can sit down together and listen to some music .,"Listen to the music ? And who will cook dinner , will you ?",3,0.1600801646709442,0.26234591007232666
+test_0_8,Long-context or speaker confusion,"Bot:  Turn on the TV for what ? 
+User:  So that we can sit down together and listen to some music . 
+Bot:  Listen to the music ? And who will cook dinner , will you ? ","I will , but let's go to the disco after dinner .",Stay for dinner with us .,2,0.28778916597366333,0.30504101514816284
+test_1_1,Short but semantically plausible distractor,User: I must be going . ,Okay . Keep in touch .,Okay . Now what ?,5,0.17730028927326202,0.2949233651161194
+test_2_1,Semantically related but contextually wrong,User: I ’ m forming a music band . ,Do you already know how to play an instrument ?,"Uh ... Yeah ! I ’ Ve told you a thousand times that I ’ m learning to play the drums . Now that I know how to play well , I would like to form a rock band .",2,0.35002508759498596,0.621539831161499
+test_2_2,Semantically related but contextually wrong,"User: I ’ m forming a music band . 
+Bot:  Do you already know how to play an instrument ? ","Uh ... Yeah ! I ’ Ve told you a thousand times that I ’ m learning to play the drums . Now that I know how to play well , I would like to form a rock band .",Do you already know how to play an instrument ?,2,0.6044477820396423,0.6840605735778809
+test_2_3,Long-context or speaker confusion,"User: I ’ m forming a music band . 
+Bot:  Do you already know how to play an instrument ? 
+User:  Uh ... Yeah ! I ’ Ve told you a thousand times that I ’ m learning to play the drums . Now that I know how to play well , I would like to form a rock band . ","Aside from yourself , who are the other members of the band ?","Perfect choice . For music , should we have a live band or a DJ ?",3,0.252572238445282,0.376703679561615
+test_2_7,Long-context or speaker confusion,"User:  We have a guy who plays guitar , and another who plays bass . Although we still haven ’ t found anyone to be our singer . You told me that you had some musical talent , right ? 
+Bot:  Yes , I ’ m a singer . 
+User:  Perfect . So you can audition this weekend here at my house . ","Great ! Wait here ? You don ’ t have enough room for the amplifiers , microphones or even your drums ! By the way where do you keep them or practice ?",Hold on ! What's the big hurry ?,2,0.1679643988609314,0.19122245907783508
+test_3_1,Semantically related but contextually wrong,User: Sun-set hotel . May I help you ? ,"Yes , I have booked a room for 24th . It's a double room .",We have a double room for you with a nice view of the park . Would that be OK ?,2,0.339849054813385,0.4146440029144287
+test_3_4,Long-context or speaker confusion,"Bot:  Yes , I have booked a room for 24th . It's a double room . 
+User:  Hold on , please . Let me check it for you . Yes , you're right . You will keep it for 3 days . 
+Bot:  Well , now I want to change the date from 24th to 28th . ","OK , that shall be arranged .","OK , loser buys pizza tomorrow night .",5,0.08994355797767639,0.21625781059265137
+test_4_1,Semantically related but contextually wrong,User: Sorry . I didn't mean to be late . Can I come in ? ,What's your excuse this time ?,"Can I see him please , Mrs Williams ?",2,0.2853504419326782,0.33811095356941223
+test_4_2,Semantically related but contextually wrong,"User: Sorry . I didn't mean to be late . Can I come in ? 
+Bot:  What's your excuse this time ? ",Have I used the one that my sister is sick ?,I was sick most of the night .,6,0.09446658194065094,0.19953489303588867
+test_4_4,Long-context or speaker confusion,"Bot:  What's your excuse this time ? 
+User:  Have I used the one that my sister is sick ? 
+Bot:  Yes , twice last week . ",Are you sure ? I thought I said it was my mother .,How about your mother ?,2,0.20303967595100403,0.23700937628746033
+test_4_5,Long-context or speaker confusion,"User:  Have I used the one that my sister is sick ? 
+Bot:  Yes , twice last week . 
+User:  Are you sure ? I thought I said it was my mother . ",I don't think so . But it could've been .,I think I might've bumped into her before .,5,0.1190997064113617,0.27161431312561035
+test_4_8,Long-context or speaker confusion,"Bot:  I don't think so . But it could've been . 
+User:  Well . You can trust me this time . My sister is definitely sick . I'm just coming from the hospital . They say she might even die . 
+Bot:  I don't buy your story . Try not to have any more sick relatives this week , all right ? ",I'll do my best .,Do you have any family here ?,3,0.09471160173416138,0.18307101726531982
+test_4_10,Long-context or speaker confusion,"Bot:  I don't buy your story . Try not to have any more sick relatives this week , all right ? 
+User:  I'll do my best . 
+Bot:  Just try to be a little more punctual in the future . ",I'm working on it . Really !,I don't understand why I need to make an appointment .,2,0.2276727855205536,0.24451479315757751
+test_5_2,Semantically related but contextually wrong,"User: Would you check the engine , please ? It is knocking . 
+Bot:  Sure . Do you want to have the car washed ? ","Yes , please . When can you get it done ?","If you give me cash , do you care if I don't fix the car ?",3,0.14499878883361816,0.38700157403945923
